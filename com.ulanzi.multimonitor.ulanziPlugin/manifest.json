@@ -1,26 +1,26 @@
 {
   "Author": "Ulanzi Dev",
-  "Name": "GCP Monitor",
-  "Description": "Monitor Google Cloud resources on a key: Compute Engine VMs and Cloud SQL databases. Pick up to 2 metrics per key (or 3 when the name is hidden) from CPU, RAM, Disk and Connections. Switch between logged-in gcloud accounts; click to refresh all keys or open the resource in the console. Alerts when the resource is down or has no data in the last minutes.",
+  "Name": "Multi Monitor",
+  "Description": "Monitor Azure, Grafana and Langfuse on a key. Azure VMs, Container Instances and Container Apps via your local az login (CPU/memory/network/requests/errors); Grafana Loki log error counts or Prometheus metric values; Langfuse costs by window with per-model breakdown. Alerts on down resources, log error spikes or budget overruns.",
   "Icon": "assets/icons/icon.png",
-  "Version": "1.2.2",
-  "Category": "GCP Monitor",
+  "Version": "2.0.0",
+  "Category": "Multi Monitor",
   "CategoryIcon": "assets/icons/category.png",
   "CodePath": "plugin/app.js",
   "Type": "JavaScript",
   "Inspect": "--inspect=127.0.0.1:9231",
-  "UUID": "com.ulanzi.ulanzistudio.gcpmonitor",
+  "UUID": "com.ulanzi.ulanzistudio.multimonitor",
   "Actions": [
     {
-      "Name": "VM / Cloud SQL",
+      "Name": "Monitor",
       "Icon": "assets/icons/action.png",
       "PropertyInspectorPath": "property-inspector/machine/inspector.html",
       "state": 0,
       "States": [
         { "Name": "Monitor", "Image": "assets/icons/action.png" }
       ],
-      "Tooltip": "Monitor CPU, RAM, Disk (and Connections for Cloud SQL) of a GCP Compute Engine VM or Cloud SQL instance",
-      "UUID": "com.ulanzi.ulanzistudio.gcpmonitor.machine",
+      "Tooltip": "Monitor an Azure resource, a Grafana Loki/Prometheus query, or Langfuse cost on a key",
+      "UUID": "com.ulanzi.ulanzistudio.multimonitor.monitor",
       "SupportedInMultiActions": false,
       "Controllers": ["Keypad"],
       "Devices": []

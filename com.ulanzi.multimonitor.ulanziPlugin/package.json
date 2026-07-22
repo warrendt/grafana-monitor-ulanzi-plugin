@@ -1,0 +1,20 @@
+{
+  "name": "multi-monitor-ulanzi-plugin",
+  "version": "2.0.0",
+  "description": "Ulanzi Studio plugin that shows live Azure (VM / Container Instance / Container App), Grafana (Loki / Prometheus) and Langfuse cost metrics on a key, with down, error-spike and budget alerts.",
+  "type": "module",
+  "author": "beyondlevi",
+  "license": "MIT",
+  "homepage": "https://github.com/warrendt/grafana-monitor-ulanzi-plugin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/warrendt/grafana-monitor-ulanzi-plugin.git"
+  },
+  "scripts": {
+    "start": "node plugin/app.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ws": "^8.21.0"
+  }
+}

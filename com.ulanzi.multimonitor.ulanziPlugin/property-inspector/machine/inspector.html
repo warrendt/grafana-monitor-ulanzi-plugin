@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,minimal-ui,viewport-fit=cover" />
+  <title>Multi Monitor - inspector</title>
+  <link rel="stylesheet" href="../../libs/css/uspi.css" />
+  <style>
+    .metric-group { flex-wrap: wrap; gap: 8px 16px; justify-content: flex-start; }
+    .metric-opt { display: inline-flex; align-items: center; white-space: nowrap; }
+    .metric-opt label { line-height: 20px; }
+    .metric-opt.disabled label { opacity: 0.4; cursor: not-allowed; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="uspi-wrapper hidden">
+    <form id="property-inspector">
+      <div class="uspi-heading" data-localize>Provider</div>
+      <div class="uspi-item">
+        <div class="uspi-item-label" data-localize>Monitor</div>
+        <select class="uspi-item-value" name="provider" id="provider">
+          <option value="azure" data-localize>Azure</option>
+          <option value="grafana" data-localize>Grafana</option>
+          <option value="langfuse" data-localize>Langfuse</option>
+        </select>
+      </div>
+
+      <!-- ===================== AZURE ===================== -->
+      <section id="sec-azure">
+        <div class="uspi-heading" data-localize>Azure</div>
+
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Subscription</div>
+          <select class="uspi-item-value" name="subscriptionId" id="subscriptionId">
+            <option value="" data-localize>Loading...</option>
+          </select>
+        </div>
+
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Resource type</div>
+          <select class="uspi-item-value" name="resourceType" id="resourceType">
+            <option value="vm" data-localize>Virtual Machine</option>
+            <option value="aci" data-localize>Container Instance</option>
+            <option value="containerapp" data-localize>Container App</option>
+          </select>
+        </div>
+
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize id="resourceLabel">Resource</div>
+          <select class="uspi-item-value" name="resourceId" id="resourceId">
+            <option value="" data-localize>Select a subscription first</option>
+          </select>
+        </div>
+        <input type="hidden" name="resourceName" id="resourceName" />
+
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Metrics</div>
+          <div class="uspi-item-value metric-group" id="azureMetrics"></div>
+        </div>
+        <p class="tip info" id="metricsHint" data-localize>Pick up to 2 metrics, or 3 with the name hidden.</p>
+
+        <details>
+          <summary data-localize>Advanced</summary>
+          <div class="uspi-item" style="margin-top: 8px">
+            <div class="uspi-item-label" data-localize>az path</div>
+            <input class="uspi-item-value" type="text" name="azPath" id="azPath" placeholder="auto-detect" />
+          </div>
+          <p class="tip info" data-localize>Leave empty to auto-detect az. Tokens are read from your local az login only; the plugin never runs az login. VM memory uses host-level Available Memory Bytes.</p>
+        </details>
+      </section>
+
+      <!-- ===================== GRAFANA ===================== -->
+      <section id="sec-grafana" class="hidden">
+        <div class="uspi-heading" data-localize>Grafana</div>
+
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Base URL</div>
+          <input class="uspi-item-value" type="text" name="grafanaUrl" id="grafanaUrl" placeholder="https://grafana.example.com" />
+        </div>
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>API token</div>
+          <input class="uspi-item-value" type="password" name="grafanaToken" id="grafanaToken" placeholder="service account token" />
+        </div>
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Datasource</div>
+          <select class="uspi-item-value" name="datasourceUid" id="datasourceUid">
+            <option value="" data-localize>Reload lists to load</option>
+          </select>
+        </div>
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Mode</div>
+          <select class="uspi-item-value" name="mode" id="mode">
+            <option value="loki" data-localize>Loki (log error count)</option>
+            <option value="prom" data-localize>Prometheus (metric value)</option>
+          </select>
+        </div>
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Query</div>
+          <input class="uspi-item-value" type="text" name="query" id="query" placeholder='{app="x"} |= "error"' />
+        </div>
+        <div class="uspi-item" id="row-window">
+          <div class="uspi-item-label" data-localize>Window (min)</div>
+          <input class="uspi-item-value" type="number" min="1" step="1" name="windowMinutes" id="windowMinutes" value="5" />
+        </div>
+        <div class="uspi-item hidden" id="row-valueKind">
+          <div class="uspi-item-label" data-localize>Value</div>
+          <select class="uspi-item-value" name="valueKind" id="valueKind">
+            <option value="count" data-localize>Number</option>
+            <option value="percent" data-localize>Percent gauge</option>
+          </select>
+        </div>
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Label</div>
+          <input class="uspi-item-value" type="text" name="grafanaLabel" id="grafanaLabel" placeholder="errors" />
+        </div>
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Alert at</div>
+          <input class="uspi-item-value" type="number" step="1" name="alertThreshold" id="alertThreshold" placeholder="none" />
+        </div>
+        <p class="tip info" data-localize>Loki counts matching lines over the window; the key turns red at or above the alert value. Prometheus shows the query's value.</p>
+      </section>
+
+      <!-- ===================== LANGFUSE ===================== -->
+      <section id="sec-langfuse" class="hidden">
+        <div class="uspi-heading" data-localize>Langfuse</div>
+
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Host URL</div>
+          <input class="uspi-item-value" type="text" name="langfuseUrl" id="langfuseUrl" placeholder="https://langfuse.example.com" />
+        </div>
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Public key</div>
+          <input class="uspi-item-value" type="text" name="langfusePublicKey" id="langfusePublicKey" placeholder="pk-lf-..." />
+        </div>
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Secret key</div>
+          <input class="uspi-item-value" type="password" name="langfuseSecretKey" id="langfuseSecretKey" placeholder="sk-lf-..." />
+        </div>
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Window</div>
+          <select class="uspi-item-value" name="window" id="window">
+            <option value="today" data-localize>Today</option>
+            <option value="24h" data-localize>Last 24h</option>
+            <option value="7d" data-localize>Last 7 days</option>
+            <option value="mtd" data-localize>Month to date</option>
+          </select>
+        </div>
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Break down</div>
+          <select class="uspi-item-value" name="groupBy" id="groupBy">
+            <option value="total" data-localize>Total only</option>
+            <option value="model" data-localize>Top model(s)</option>
+          </select>
+        </div>
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Currency</div>
+          <input class="uspi-item-value" type="text" name="currencyPrefix" id="currencyPrefix" value="$" />
+        </div>
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Budget alert</div>
+          <input class="uspi-item-value" type="number" step="0.01" name="budget" id="budget" placeholder="none" />
+        </div>
+        <div class="uspi-item">
+          <div class="uspi-item-label" data-localize>Label</div>
+          <input class="uspi-item-value" type="text" name="langfuseLabel" id="langfuseLabel" placeholder="Cost" />
+        </div>
+        <p class="tip info" data-localize>One key pair covers one project. The key turns red when cost exceeds the budget.</p>
+      </section>
+
+      <!-- ===================== DISPLAY / OPTIONS ===================== -->
+      <div class="uspi-heading" data-localize>Display</div>
+      <div class="uspi-item">
+        <div class="uspi-item-label" data-localize>Name on top</div>
+        <div class="uspi-item-value" style="justify-content: flex-start">
+          <span class="metric-opt"><input type="checkbox" id="showName" /><label for="showName" data-localize>Show name on the key</label></span>
+        </div>
+      </div>
+
+      <div class="uspi-heading" data-localize>Options</div>
+      <div class="uspi-item">
+        <div class="uspi-item-label" data-localize>Refresh (s)</div>
+        <input class="uspi-item-value" type="number" min="10" step="5" name="refreshInterval" id="refreshInterval" value="30" />
+      </div>
+      <div class="uspi-item" id="row-down">
+        <div class="uspi-item-label" data-localize>Down after (min)</div>
+        <input class="uspi-item-value" type="number" min="1" step="1" name="downThresholdMinutes" id="downThresholdMinutes" value="5" />
+      </div>
+      <div class="uspi-item">
+        <div class="uspi-item-label" data-localize>On click</div>
+        <select class="uspi-item-value" name="clickAction" id="clickAction">
+          <option value="refresh" data-localize>Refresh all data</option>
+          <option value="open" data-localize>Open details in browser</option>
+        </select>
+      </div>
+      <div class="uspi-item">
+        <button type="button" class="uspi-item-value" id="refreshBtn" data-localize>Reload lists</button>
+      </div>
+
+      <p class="tip info" id="status" data-localize>Choose a provider to begin.</p>
+    </form>
+
+    <div class="loading-overlay hidden" id="overlay">
+      <div class="spinner"></div>
+      <div data-localize>Loading...</div>
+    </div>
+  </div>
+
+  <script src="../../libs/js/constants.js"></script>
+  <script src="../../libs/js/eventEmitter.js"></script>
+  <script src="../../libs/js/timers.js"></script>
+  <script src="../../libs/js/utils.js"></script>
+  <script src="../../libs/js/ulanziApi.js"></script>
+
+  <script src="./inspector.js"></script>
+</body>
+</html>

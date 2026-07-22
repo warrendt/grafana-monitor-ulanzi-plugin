@@ -5,7 +5,7 @@
 #
 set -eu
 
-PLUGIN="com.ulanzi.gcpmonitor.ulanziPlugin"
+PLUGIN="com.ulanzi.multimonitor.ulanziPlugin"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 echo "==> Installing runtime dependencies"

@@ -41,12 +41,16 @@ const fmtCount = (n) => {
 
 const metricRow = (m, labelY, barY) => {
   const label = text(12, labelY, clip(m.label, 5), { size: 12, fill: '#9a9da1' });
-  if (m.stale || !Number.isFinite(m.value)) {
+  if (m.stale || (m.text == null && !Number.isFinite(m.value))) {
     return (
       label +
       text(132, labelY, 'N/A', { size: 16, weight: 700, anchor: 'end', fill: '#7c7f84' }) +
       bar(12, barY, 120, 10, 0, '#5a5d63')
     );
+  }
+  // Providers may supply a preformatted string (e.g. "$12.34") via `text`.
+  if (m.text != null) {
+    return label + text(132, labelY, clip(m.text, 9), { size: 16, weight: 700, anchor: 'end' });
   }
   if (m.kind === 'count') {
     return label + text(132, labelY, fmtCount(m.value), { size: 18, weight: 700, anchor: 'end' });
@@ -86,6 +90,20 @@ export const renderDown = ({ name, ageText, showName = true }) => {
     '</g>' +
     text(72, 122, 'DOWN', { size: 18, fill: '#ff6b6b', weight: 800, anchor: 'middle', spacing: 1 }) +
     text(72, 138, ageText || 'no data', { size: 9, fill: '#8a5a5a', anchor: 'middle' });
+  return dataUri(frame(inner, '#241111'));
+};
+
+// Over-threshold / over-budget alert (e.g. Loki error spike, Langfuse budget).
+export const renderAlert = ({ name, valueText, label = 'ALERT', showName = true }) => {
+  const inner =
+    (showName ? text(72, 22, clip(name, 18), { size: 12, fill: '#f3c9c9', weight: 600, anchor: 'middle' }) : '') +
+    '<g transform="translate(72,60)">' +
+    '<path d="M0,-26 L30,24 L-30,24 Z" fill="#3a1b1b" stroke="#ff4d4f" stroke-width="3" stroke-linejoin="round"/>' +
+    '<rect x="-3" y="-12" width="6" height="20" rx="3" fill="#ff4d4f"/>' +
+    '<circle cx="0" cy="16" r="3.2" fill="#ff4d4f"/>' +
+    '</g>' +
+    text(72, 108, clip(valueText, 14), { size: 20, fill: '#ff6b6b', weight: 800, anchor: 'middle' }) +
+    text(72, 130, clip(label, 22), { size: 10, fill: '#c98a8a', anchor: 'middle', spacing: 1 });
   return dataUri(frame(inner, '#241111'));
 };
 
