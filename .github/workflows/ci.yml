@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test & package
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: com.ulanzi.gcpmonitor.ulanziPlugin
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: com.ulanzi.gcpmonitor.ulanziPlugin/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Package plugin
+        working-directory: ${{ github.workspace }}
+        run: sh scripts/package.sh
+
+      - name: Upload plugin artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: com.ulanzi.gcpmonitor.ulanziPlugin
+          path: com.ulanzi.gcpmonitor.ulanziPlugin.zip
+          if-no-files-found: error

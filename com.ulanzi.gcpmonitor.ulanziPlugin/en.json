@@ -1,5 +1,5 @@
 {
-  "Name": "GCP Monitor",
+  "Name": "Grafana Monitor",
   "Description": "Show live metrics of Google Cloud Compute Engine VMs and Cloud SQL databases on a key. Alerts when the resource is down or has no data in the last minutes.",
   "Actions": [
     { "Name": "VM / Cloud SQL", "Tooltip": "Monitor CPU, RAM, Disk (and Connections for Cloud SQL) of a GCP Compute Engine VM or Cloud SQL instance" }

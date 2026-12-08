@@ -7,7 +7,7 @@ const DEFAULT_DOWN_MIN = 5;
 const MIN_REFRESH_SEC = 10;
 const DEFAULT_METRICS = ['cpu', 'mem'];
 
-const fmtAge = (ms) => {
+export const fmtAge = (ms) => {
   const s = Math.max(0, Math.round(ms / 1000));
   if (s < 60) return `${s}s`;
   const m = Math.round(s / 60);
@@ -16,13 +16,13 @@ const fmtAge = (ms) => {
   return `${h}h${m % 60}m`;
 };
 
-const normalizeMetrics = (value) => {
+export const normalizeMetrics = (value) => {
   if (Array.isArray(value)) return value.filter(Boolean);
   if (typeof value === 'string') return value.split(',').map((s) => s.trim()).filter(Boolean);
   return [];
 };
 
-const shortError = (e) => {
+export const shortError = (e) => {
   const msg = String(e?.message || e || '').toLowerCase();
   if (msg.includes('not found') && msg.includes('gcloud')) return 'gcloud not found';
   if (msg.includes('print-access-token') || msg.includes('auth login') || msg.includes('empty access token')) return 'run gcloud auth login';

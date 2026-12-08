@@ -14,6 +14,6 @@ echo "==> Installing runtime dependencies"
 echo "==> Creating $PLUGIN.zip"
 cd "$ROOT"
 rm -f "$PLUGIN.zip"
-zip -r -q "$PLUGIN.zip" "$PLUGIN" -x '*/.DS_Store' '*/__MACOSX/*'
+zip -r -q "$PLUGIN.zip" "$PLUGIN" -x '*/.DS_Store' '*/__MACOSX/*' '*/test/*'
 
 echo "==> Done: $ROOT/$PLUGIN.zip"

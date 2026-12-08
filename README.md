@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/img/logo.png" width="112" alt="GCP Monitor logo" />
+<img src="docs/img/logo.png" width="112" alt="Grafana Monitor logo" />
 
-# GCP Monitor — Ulanzi Studio Plugin
+# Grafana Monitor — Ulanzi Studio Plugin
 
 **Live metrics of your Google Cloud resources — Compute Engine VMs and Cloud SQL databases — right on a key of your Ulanzi macro keypad, with a clear DOWN alert when a resource stops reporting.**
 
@@ -17,7 +17,7 @@
 
 ## Overview
 
-**GCP Monitor** turns one key of your Ulanzi Deck (D200 / D200H / D200X and compatible keypads) into a live health tile for a single Google Cloud resource — either a **Compute Engine VM** or a **Cloud SQL database**. Each key polls Cloud Monitoring, draws the metrics you choose, and flips to a warning icon the moment the resource goes quiet.
+**Grafana Monitor** turns one key of your Ulanzi Deck (D200 / D200H / D200X and compatible keypads) into a live health tile for a single Google Cloud resource — either a **Compute Engine VM** or a **Cloud SQL database**. Each key polls Cloud Monitoring, draws the metrics you choose, and flips to a warning icon the moment the resource goes quiet.
 
 Pick **up to 2 metrics per key**, or **3** when you hide the on-tile name (handy when you label the key with Ulanzi Studio's native Title underneath). Available metrics are **CPU, RAM and Disk** for both resource types, plus **Connections** for Cloud SQL.
 
@@ -40,7 +40,7 @@ Authentication reuses the `gcloud` CLI you already have installed and logged in 
 - **Color thresholds** — gauges shift from green to amber to red as utilization climbs, so a glance is enough.
 - **Multi-account** — pick any account already authenticated in `gcloud auth list`; tokens are cached per account.
 - **Cascading pickers** — Account → Project → Resource → Instance dropdowns populate automatically in the settings panel.
-- **Configurable click action** — a key press either **refreshes every GCP Monitor key at once**, or **opens the resource's page** in your default browser.
+- **Configurable click action** — a key press either **refreshes every Grafana Monitor key at once**, or **opens the resource's page** in your default browser.
 - **Zero stored secrets** — access tokens come from your local `gcloud` on demand and live only in memory.
 - **Cross-platform `gcloud` discovery** for Windows and macOS, with a manual path override for non-standard installs.
 
@@ -94,13 +94,13 @@ Ulanzi Studio  ──WebSocket──▶  plugin/app.js (Node.js)
    ```
    %APPDATA%\Ulanzi\UlanziStudio\plugins\
    ```
-3. Restart Ulanzi Studio. "GCP Monitor" appears in the actions list; drag **VM / Cloud SQL** onto a key.
+3. Restart Ulanzi Studio. "Grafana Monitor" appears in the actions list; drag **VM / Cloud SQL** onto a key.
 
 ### Option B — build from source
 
 ```bash
-git clone https://github.com/beyondlevi/gcp-monitor-ulanzi-plugin.git
-cd gcp-monitor-ulanzi-plugin
+git clone https://github.com/warrendt/grafana-monitor-ulanzi-plugin.git
+cd grafana-monitor-ulanzi-plugin
 
 # Produces com.ulanzi.gcpmonitor.ulanziPlugin.zip with runtime deps bundled
 ./scripts/package.sh
@@ -131,7 +131,7 @@ Use **Reload lists** to re-read accounts, projects, and instances (e.g. after `g
 
 ### Click actions
 
-- **Refresh all data** — refreshes *every* GCP Monitor key on your deck at once. Handy for an at-a-glance fleet check.
+- **Refresh all data** — refreshes *every* Grafana Monitor key on your deck at once. Handy for an at-a-glance fleet check.
 - **Open details in browser** — opens the resource's Cloud Console page in your default browser:
   ```
   # Compute Engine
